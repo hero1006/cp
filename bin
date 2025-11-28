@@ -1,0 +1,55 @@
+
+def decimal_binary(ip):
+    parts = ip.split(".")
+  
+    if len(parts) != 4:
+        return "Invalid IP! Must have 4 octets."
+
+    for p in parts:
+        if not p.isdigit():
+            return "Invalid IP! Octets must be numbers."
+        num = int(p)
+        if num < 0 or num > 255:
+            return "Invalid IP! Each octet must be between 0 and 255."
+
+    return ".".join(bin(int(p))[2:].zfill(8) for p in parts)
+
+
+def binary_decimal(ip):
+    parts = ip.split(".")
+
+
+    if len(parts) != 4:
+        return "Invalid Binary IP! Must have 4 octets."
+
+    for p in parts:
+        if len(p) != 8:
+            return "Invalid Binary IP! Each part must be 8 bits."
+        if not all(bit in "01" for bit in p):
+            return "Invalid Binary IP! Only 0 and 1 allowed."
+
+    return ".".join(str(int(p, 2)) for p in parts)
+
+
+while True:
+    print("\nChoose conversion:")
+    print("1. Decimal --> Binary")
+    print("2. Binary --> Decimal")
+    print("3. Exit")
+
+    choice = input("Enter choice (1/2/3): ")
+
+    if choice == "1":
+        ip = input("Enter decimal IP address: ")
+        print("Binary IP address:", decimal_binary(ip))
+
+    elif choice == "2":
+        ip = input("Enter binary IP address: ")
+        print("Decimal IP address:", binary_decimal(ip))
+
+    elif choice == "3":
+        print("Exiting...")
+        break
+
+    else:
+        print("Invalid choice!")
